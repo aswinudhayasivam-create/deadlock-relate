@@ -1,0 +1,3 @@
+{
+  "functions": { "api/*.js": { "includeFiles": "{data/deadlock.rl,lib.js}" } }
+}

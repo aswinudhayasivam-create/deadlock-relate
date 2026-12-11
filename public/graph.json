@@ -1,0 +1,290 @@
+{
+  "snapshot": "2026-12-10",
+  "sources": {
+    "uidai": {
+      "title": "UIDAI: List of acceptable supporting documents for verification (Aadhaar enrolment/update)",
+      "url": "https://backend.uidai.gov.in/get/files/media/document/2026-10/valid_documents_list.pdf",
+      "note": "PDF is dated 01 Feb 2022 inside the file; hosted under a 2026-10 path on uidai.gov.in"
+    },
+    "pan": {
+      "title": "Income Tax Department FAQ: documents that serve as proof of identity for individual PAN applicants",
+      "url": "https://www.incometaxindia.gov.in/w/what-documents-will-serve-as-proof-of-identity-in-case-of-individual/huf-hindu-undivided-family-applicants-",
+      "note": "FAQ page, no date shown"
+    },
+    "passport": {
+      "title": "Passport Seva: Proof of Address, list of acceptable documents",
+      "url": "https://www.passportindia.gov.in/psp/ListDocuments",
+      "note": "Address proof only; passport also needs other documents not modelled"
+    },
+    "form6": {
+      "title": "Election Commission of India: Form 6 (new voter registration)",
+      "url": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf",
+      "note": "Age proof and residence proof lists on the form"
+    },
+    "rbi": {
+      "title": "RBI: Commercial Banks Know Your Customer Directions, 2025 (updated as on 27 Nov 2026), definition of Officially Valid Document",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13141",
+      "note": "Replaces the 2016 Master Direction; the OVD list is the same: passport, driving licence, proof of possession of Aadhaar, voter ID, NREGA job card signed by a State officer, NPR letter"
+    }
+  },
+  "docs": [
+    {
+      "id": "aadhaar",
+      "name": "Aadhaar"
+    },
+    {
+      "id": "pan",
+      "name": "PAN card"
+    },
+    {
+      "id": "passport",
+      "name": "Passport"
+    },
+    {
+      "id": "voter_id",
+      "name": "Voter ID (EPIC)"
+    },
+    {
+      "id": "bank_account",
+      "name": "Bank account (passbook)"
+    },
+    {
+      "id": "driving_licence",
+      "name": "Driving licence"
+    },
+    {
+      "id": "ration_card",
+      "name": "Ration card"
+    },
+    {
+      "id": "birth_certificate",
+      "name": "Birth certificate"
+    },
+    {
+      "id": "school_certificate",
+      "name": "School certificate (X/XII)"
+    },
+    {
+      "id": "utility_bill",
+      "name": "Utility bill"
+    },
+    {
+      "id": "rent_deed",
+      "name": "Rent lease deed"
+    },
+    {
+      "id": "land_records",
+      "name": "Land records"
+    },
+    {
+      "id": "nrega_card",
+      "name": "MGNREGA job card"
+    }
+  ],
+  "edges": [
+    {
+      "from": "passport",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity, date of birth, relationship"
+    },
+    {
+      "from": "pan",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity, date of birth"
+    },
+    {
+      "from": "ration_card",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity, relationship"
+    },
+    {
+      "from": "voter_id",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity"
+    },
+    {
+      "from": "driving_licence",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity"
+    },
+    {
+      "from": "bank_account",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity (bank passbook with photo, cross stamped by bank)"
+    },
+    {
+      "from": "school_certificate",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity, date of birth"
+    },
+    {
+      "from": "birth_certificate",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "date of birth, relationship"
+    },
+    {
+      "from": "nrega_card",
+      "to": "aadhaar",
+      "source": "uidai",
+      "as": "identity (photo ID issued by Government), relationship"
+    },
+    {
+      "from": "aadhaar",
+      "to": "pan",
+      "source": "pan",
+      "as": "proof of identity"
+    },
+    {
+      "from": "voter_id",
+      "to": "pan",
+      "source": "pan",
+      "as": "proof of identity"
+    },
+    {
+      "from": "driving_licence",
+      "to": "pan",
+      "source": "pan",
+      "as": "proof of identity"
+    },
+    {
+      "from": "passport",
+      "to": "pan",
+      "source": "pan",
+      "as": "proof of identity"
+    },
+    {
+      "from": "ration_card",
+      "to": "pan",
+      "source": "pan",
+      "as": "proof of identity"
+    },
+    {
+      "from": "utility_bill",
+      "to": "passport",
+      "source": "passport",
+      "as": "proof of address"
+    },
+    {
+      "from": "aadhaar",
+      "to": "passport",
+      "source": "passport",
+      "as": "proof of address and identity"
+    },
+    {
+      "from": "voter_id",
+      "to": "passport",
+      "source": "passport",
+      "as": "proof of address"
+    },
+    {
+      "from": "bank_account",
+      "to": "passport",
+      "source": "passport",
+      "as": "proof of address (photo passbook, listed bank types only)"
+    },
+    {
+      "from": "rent_deed",
+      "to": "passport",
+      "source": "passport",
+      "as": "proof of address"
+    },
+    {
+      "from": "birth_certificate",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of date of birth"
+    },
+    {
+      "from": "aadhaar",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of date of birth and residence"
+    },
+    {
+      "from": "pan",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of date of birth"
+    },
+    {
+      "from": "driving_licence",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of date of birth"
+    },
+    {
+      "from": "school_certificate",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of date of birth (Class X or XII certificate with DOB)"
+    },
+    {
+      "from": "passport",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of date of birth and residence"
+    },
+    {
+      "from": "utility_bill",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of residence"
+    },
+    {
+      "from": "bank_account",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of residence (current passbook)"
+    },
+    {
+      "from": "land_records",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of residence"
+    },
+    {
+      "from": "rent_deed",
+      "to": "voter_id",
+      "source": "form6",
+      "as": "proof of residence"
+    },
+    {
+      "from": "passport",
+      "to": "bank_account",
+      "source": "rbi",
+      "as": "officially valid document"
+    },
+    {
+      "from": "driving_licence",
+      "to": "bank_account",
+      "source": "rbi",
+      "as": "officially valid document"
+    },
+    {
+      "from": "aadhaar",
+      "to": "bank_account",
+      "source": "rbi",
+      "as": "officially valid document (proof of possession of Aadhaar)"
+    },
+    {
+      "from": "voter_id",
+      "to": "bank_account",
+      "source": "rbi",
+      "as": "officially valid document"
+    },
+    {
+      "from": "nrega_card",
+      "to": "bank_account",
+      "source": "rbi",
+      "as": "officially valid document (job card signed by a State officer)"
+    }
+  ]
+}

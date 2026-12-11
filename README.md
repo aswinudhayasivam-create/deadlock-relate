@@ -15,14 +15,17 @@ It is a small web page: tick what you hold, pick what you want, read the answer.
 
 The whole data model is in a Relate store, and every answer comes from a Cypher query on it.
 
-- **Store mode:** embedded, single-file store, `data/deadlock.rl`, opened with the `@relate/relate` Node package. It is committed in this repo, so you can run the app without rebuilding anything. `npm run build-store` regenerates it from `data/graph.json`. We used the embedded store because the data is small, read-only at run time and has to work offline for a judge.
+- **Store mode, two ways, same data and same Cypher:**
+  - *Embedded file store* (`data/deadlock.rl`, opened with the `@relate/relate` Node package). It is committed in this repo. `npm run build-store` regenerates it from `data/graph.json`. `npm start` serves the page and the tests and `npm run check` run against it. We chose it as the persistent store because the data is small, read-only at run time and has to open offline for a judge.
+  - *In-browser WebAssembly engine* (`@relate/relate-wasm`, in `public/relate/`). The live demo runs this, because the Relate native library needs a newer system library than serverless hosts such as Vercel provide, so the file store cannot run there. A worker in the page loads `public/graph.json` into an in-memory Relate store and runs the same queries. Nothing is sent to a server. `npm run build-web` copies the engine and the graph into `public/`.
+  - Both modes use one analysis file, `public/core.js`.
 - **Graph:** `(:Doc)-[:ACCEPTED_FOR {source, as}]->(:Doc)`. An edge from X to Y means X is on an official list of documents accepted when applying for Y. `source` points to a `(:Source)` node with the official URL.
-- **Loops:** `MATCH p = (x:Doc)-[:ACCEPTED_FOR*2..5]->(x)` (rotations and repeats removed in `lib.js`).
+- **Loops:** `MATCH p = (x:Doc)-[:ACCEPTED_FOR*2..5]->(x)` (rotations and repeats removed in `public/core.js`).
 - **Reachability:** variable-length path matches from the documents you hold.
 - **Routes:** `shortestPath` between a held document and the wanted one.
 - **Loss test:** reachability again, with one held document removed.
 
-See `lib.js` for every query.
+See `public/core.js` for every query.
 
 ## Run it
 
@@ -31,7 +34,7 @@ Needs Node.js 18 or later.
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # 7 tests: data integrity, loops, routes, loss test
+npm test           # 9 tests: data integrity, loops, routes, loss test
 npm run check      # prints counts and a sample query from the store
 ```
 
@@ -59,7 +62,7 @@ With `npm start`, open these links (also buttons on the page):
 
 - `/?held=utility_bill&want=pan` gives Utility bill → Passport → PAN card, each step with its source.
 - `/?held=ration_card&want=voter_id` gives Ration card → PAN card → Voter ID. Click the ration card line under "If you lose one": five documents turn red, because nothing issues a ration card inside this graph.
-- `/?held=aadhaar,pan,passport,voter_id,bank_account&want=pan`: holding all five loop documents and no way in. Losing any one of them is recoverable from the other four, but losing all five is not recoverable from the graph.
+- `/?held=aadhaar,pan,passport,voter_id,bank_account&want=birth_certificate`: holding all five loop documents. None of them leads out of the loop group, so a birth certificate cannot be reached from them. Losing any one of them is recoverable from the other four, but losing all five is not recoverable from the graph.
 
 Expected counts, from `npm test`: 13 documents, 34 edges, 42 loops (8 of length 2, 12 of length 3, 14 of length 4, 8 of length 5).
 

@@ -1,9 +1,7 @@
-// Deadlock analysis. Every question is a Cypher query run by the embedded Relate engine.
-const fs = require("node:fs");
-const path = require("node:path");
-const { Database } = require("@relate/relate");
-
-const STORE = path.join(__dirname, "data", "deadlock.rl");
+// Deadlock analysis core. Every question is a Cypher query run by Relate.
+// The same file runs in Node (embedded store) and in the browser (WASM engine, see public/worker.js).
+// It only needs a `conn` with query(text, params) returning { rows }.
+(function (root) {
 const MAXHOP = 8;
 
 // The Cypher the app runs, shown in the UI so the Relate work is visible.
@@ -13,18 +11,6 @@ const QUERIES = {
   route: "MATCH p = shortestPath((a:Doc {id:$a})-[:ACCEPTED_FOR*1..8]->(b:Doc {id:$b})) RETURN [n IN nodes(p) | n.id] AS ids",
   step: "MATCH (a:Doc {id:$a})-[r:ACCEPTED_FOR]->(b:Doc {id:$b}) RETURN r.as AS as, r.source AS source",
 };
-
-function open(file = STORE) {
-  // On read-only hosts (serverless) copy the committed store to a temp dir first.
-  try {
-    fs.accessSync(path.dirname(file), fs.constants.W_OK);
-  } catch {
-    const tmp = path.join(require("node:os").tmpdir(), "deadlock.rl");
-    if (!fs.existsSync(tmp)) fs.copyFileSync(file, tmp);
-    file = tmp;
-  }
-  return Database.open(file).connect();
-}
 
 function q(conn, text, params) {
   return conn.query(text, params || {}).rows;
@@ -124,4 +110,12 @@ function analyze(conn, held, want) {
   return result;
 }
 
-module.exports = { QUERIES, open, graph, loops, reachable, shortestPath, hubs, analyze, STORE };
+const api = { QUERIES, graph, loops, reachable, shortestPath, hubs, analyze, overview };
+function overview(conn) {
+  const g = graph(conn);
+  const cycles = loops(conn);
+  return { ...g, loops: cycles, hubs: hubs(conn, g.docs, cycles), queries: QUERIES };
+}
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+else root.DeadlockCore = api;
+})(typeof self !== "undefined" ? self : this);

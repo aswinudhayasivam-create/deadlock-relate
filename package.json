@@ -7,16 +7,18 @@
     "start": "node server.js",
     "test": "node --test test/deadlock.test.js",
     "build-store": "node scripts/build-store.js",
-    "check": "node scripts/check.js"
+    "check": "node scripts/check.js",
+    "build-web": "node scripts/build-web.js"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@relate/relate": "^1.6.0"
+    "@relate/relate": "^1.6.0",
+    "@relate/relate-wasm": "^1.6.0"
   },
   "private": true,
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   }
 }

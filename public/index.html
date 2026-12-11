@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock: which Indian document do you need first?</title>
+<style>
+  :root { --ink:#1d2433; --mute:#5d6678; --line:#d8dce5; --bg:#f6f4ef; --card:#fff; --loop:#c2410c; --ok:#15803d; --have:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; overflow-x:hidden; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 24px 8px; max-width:1100px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; color:var(--mute); max-width:70ch; }
+  main { max-width:1100px; margin:auto; padding:12px 24px 40px; display:grid; grid-template-columns: 300px minmax(0,1fr); gap:20px; }
+  @media (max-width:820px){ main{grid-template-columns:minmax(0,1fr);} header, main{padding-left:14px;padding-right:14px;} }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  h2 { font-size:15px; margin:0 0 8px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
+  label.doc { display:flex; gap:8px; align-items:center; padding:3px 0; cursor:pointer; }
+  select { width:100%; padding:8px; font:inherit; border:1px solid var(--line); border-radius:6px; }
+  .stack > section + section { margin-top:16px; }
+  #graph { width:100%; height:auto; display:block; }
+  .node circle { fill:#fff; stroke:var(--line); stroke-width:2; }
+  .node.inloop circle { stroke:var(--loop); }
+  .node.held circle { fill:#dbeafe; stroke:var(--have); }
+  .node.path circle { stroke:var(--ok); stroke-width:4; }
+  .node text { font-size:11px; text-anchor:middle; fill:var(--ink); pointer-events:none; }
+  .edge { stroke:#b9bfcc; stroke-width:1.2; fill:none; }
+  .edge.loop { stroke:var(--loop); opacity:.35; }
+  .edge.path { stroke:var(--ok); stroke-width:3.5; opacity:1; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:13px; margin:2px 4px 2px 0; border:1px solid var(--line); }
+  .pill.loop { border-color:var(--loop); color:var(--loop); }
+  .pill.good { border-color:var(--ok); color:var(--ok); }
+  ul { margin:6px 0; padding-left:20px; }
+  .path-line { font-size:18px; font-weight:600; }
+  .small { color:var(--mute); font-size:13px; }
+  a { color:var(--have); }
+  #examples button { font:inherit; font-size:14px; margin:3px 6px 3px 0; padding:5px 10px; border:1px solid var(--line); background:#fff; border-radius:99px; cursor:pointer; }
+  li.lose { cursor:pointer; }
+  .node.stranded circle { fill:#fee2e2; stroke:#b91c1c; stroke-width:4; }
+  .edge { cursor:pointer; }
+  pre { background:#f1efe9; padding:8px 10px; border-radius:6px; overflow-x:auto; font-size:12px; margin:2px 0 10px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td,th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Deadlock</h1>
+  <p>Indian paperwork asks for other paperwork. Some of those requests go in circles. Tick what you hold, pick what you want, and see the way through, or what is missing. Every link is on an official list, with its source.</p>
+</header>
+<main>
+  <div class="stack">
+    <section>
+      <h2>What you hold</h2>
+      <div id="docs"></div>
+      <div class="small">Nothing here is stored; ticks stay in your browser.</div>
+    </section>
+    <section>
+      <h2>What you want</h2>
+      <select id="want"></select>
+    </section>
+  </div>
+  <div class="stack">
+    <section>
+      <h2>Try an example</h2>
+      <div id="examples"></div>
+    </section>
+    <section>
+      <h2>Answer</h2>
+      <div id="answer"><p class="small">Loading the Relate engine (about 9 MB of WebAssembly, first visit only)...</p></div>
+    </section>
+    <section>
+      <h2>The graph</h2>
+      <svg id="graph" viewBox="0 0 640 520" role="img" aria-label="Document dependency graph"></svg>
+      <div id="edge" class="small" style="margin:8px 0">Click any arrow to see its official source and reason.</div>
+      <div class="small">Orange outline: part of at least one loop. Blue: you hold it. Green: your route. Red: stranded. An arrow X to Y means X is on the official list of documents accepted when applying for Y.</div>
+    </section>
+    <section>
+      <h2>Loops and ways in</h2>
+      <div id="loops"></div>
+    </section>
+    <section>
+      <h2>Cypher run by Relate</h2>
+      <div id="queries"></div>
+    </section>
+    <section>
+      <h2>Sources</h2>
+      <div id="sources"></div>
+    </section>
+  </div>
+</main>
+<script src="browser-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

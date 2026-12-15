@@ -23,7 +23,7 @@
   .node.inloop circle { stroke:var(--loop); }
   .node.held circle { fill:#dbeafe; stroke:var(--have); }
   .node.path circle { stroke:var(--ok); stroke-width:4; }
-  .node text { font-size:11px; text-anchor:middle; fill:var(--ink); pointer-events:none; }
+  .node text { font-size:11.5px; text-anchor:middle; fill:var(--ink); pointer-events:none; }
   .edge { stroke:#b9bfcc; stroke-width:1.2; fill:none; }
   .edge.loop { stroke:var(--loop); opacity:.35; }
   .edge.path { stroke:var(--ok); stroke-width:3.5; opacity:1; }
@@ -38,6 +38,12 @@
   li.lose { cursor:pointer; }
   .node.stranded circle { fill:#fee2e2; stroke:#b91c1c; stroke-width:4; }
   .edge { cursor:pointer; }
+  .edge.dropped { stroke:#9ca3af; stroke-dasharray:5 5; opacity:.35; }
+  .node.dropped circle { stroke:#9ca3af; stroke-dasharray:3 3; }
+  .num { font-size:22px; font-weight:700; }
+  #whatit table td { vertical-align:top; }
+  #whatit tr.gone td { color:#9ca3af; text-decoration:line-through; }
+  #whatit .bar button { font:inherit; font-size:13px; padding:4px 9px; margin:4px 6px 0 0; border:1px solid var(--line); background:#fff; border-radius:99px; cursor:pointer; }
   pre { background:#f1efe9; padding:8px 10px; border-radius:6px; overflow-x:auto; font-size:12px; margin:2px 0 10px; }
   table { border-collapse:collapse; width:100%; font-size:14px; }
   td,th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); }
@@ -71,13 +77,17 @@
     </section>
     <section>
       <h2>The graph</h2>
-      <svg id="graph" viewBox="0 0 640 520" role="img" aria-label="Document dependency graph"></svg>
+      <svg id="graph" viewBox="0 0 700 600" role="img" aria-label="Document dependency graph"></svg>
       <div id="edge" class="small" style="margin:8px 0">Click any arrow to see its official source and reason.</div>
-      <div class="small">Orange outline: part of at least one loop. Blue: you hold it. Green: your route. Red: stranded. An arrow X to Y means X is on the official list of documents accepted when applying for Y.</div>
+      <div class="small">Orange outline: part of at least one loop. Blue: you hold it. Green: your route. Red: stranded. Dashed: a rule dropped in the preview below. An arrow X to Y means X is on the official list of documents accepted when applying for Y.</div>
     </section>
     <section>
       <h2>Loops and ways in</h2>
       <div id="loops"></div>
+    </section>
+    <section>
+      <h2>What it would take</h2>
+      <div id="whatit"><p class="small">Counting every way these rules could change...</p></div>
     </section>
     <section>
       <h2>Cypher run by Relate</h2>
@@ -90,6 +100,7 @@
   </div>
 </main>
 <script src="browser-api.js"></script>
+<script src="breakpoint.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

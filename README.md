@@ -2,7 +2,7 @@
 
 Indian paperwork asks for other paperwork. Aadhaar accepts a passport, a passport accepts Aadhaar, PAN accepts both, and the voter ID form accepts all three. Anyone who holds none of them can read the lists and go in circles.
 
-Deadlock puts those official lists into a graph and asks four questions:
+Deadlock puts those official lists into a graph and asks five questions:
 
 1. Are there loops?
 2. Which documents are a way in from outside the loops?

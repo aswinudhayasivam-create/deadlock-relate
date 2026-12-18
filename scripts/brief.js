@@ -7,7 +7,7 @@ const hubs = L.hubs(c, g.docs, cyc);
 const nm = Object.fromEntries(g.docs.map((d) => [d.id, d.name]));
 const group = [...new Set(cyc.flat())];
 const ways = hubs.filter((h) => !h.inLoop);
-console.log(`PROJECT: Deadlock, entry for the Relate by Neo4j hackathon (Devpost). Judging: 30 Relate and connected context, 25 functionality and completeness, 20 usefulness, 15 documentation and reproducibility, 10 creativity.
+console.log(`PROJECT: Deadlock, Indian government paperwork as a graph.
 
 WHAT IT IS: Indian government paperwork as a graph. A node is a document. An edge X -> Y means X is on an official list of documents accepted when applying for Y. Every edge carries the official source and the reason (identity, address or date of birth proof). It answers: are there loops, which documents are a way in from outside the loops, what is the shortest route from what I hold to what I want, and if I lose one document can I get it back and what else is stranded.
 
